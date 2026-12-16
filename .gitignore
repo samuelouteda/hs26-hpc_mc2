@@ -1,0 +1,24 @@
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+data/
+datasets/
+
+# Generated experiment artifacts
+outputs/
+checkpoints/
+traces/
+
+# Environment variables
+.env
+/runs
+/dataset

@@ -1,0 +1,13 @@
+{
+    "files.watcherExclude": {
+        "**/.venv/**": true,
+        "**/runs/**": true,
+        "**/logs/**": true,
+        "**/__pycache__/**": true
+    },
+    "search.exclude": {
+        "**/.venv": true,
+        "**/runs": true,
+        "**/logs": true
+    }
+}

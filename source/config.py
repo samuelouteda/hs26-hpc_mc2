@@ -1,0 +1,1 @@
+MODEL_CFG = dict(img_size=128, patch=8, dim=128, depth=2, heads=4)
