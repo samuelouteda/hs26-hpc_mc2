@@ -108,10 +108,10 @@ def benchmark_batch_size(batch_size):
     return results
 
 
-def profile_training_step():
+def profile_training_step(profile_batch_size):
     """Capture CPU operator statistics and a Chrome trace."""
     model, optimizer, criterion, x, targets = (
-        create_training_components(PROFILE_BATCH_SIZE)
+        create_training_components(profile_batch_size)
     )
 
     # Warm up outside the profiler.
@@ -128,18 +128,20 @@ def profile_training_step():
             prof.step()
 
     # Save a trace that can be opened in Perfetto or Chrome tracing tools.
-    trace_path = OUTPUT_DIR / "profiler_trace.json"
+    trace_path = OUTPUT_DIR / f"profiler_trace_bs{profile_batch_size}.json"
     prof.export_chrome_trace(str(trace_path))
 
-    # Aggregate operator statistics, grouped by input shape.
+    # Keep shape-specific statistics for the CSV.
     events = prof.key_averages(group_by_input_shape=True)
-    events = sorted(
-        events,
+
+    # Aggregate operators across input shapes for the top-three ranking.
+    aggregated_events = sorted(
+        prof.key_averages(),
         key=lambda event: event.self_cpu_time_total,
         reverse=True,
     )
 
-    summary_path = OUTPUT_DIR / "operator_summary.csv"
+    summary_path = OUTPUT_DIR / f"operator_summary_bs{profile_batch_size}.csv"
 
     with summary_path.open("w", newline="") as file:
         writer = csv.writer(file)
@@ -165,9 +167,9 @@ def profile_training_step():
                 str(event.input_shapes),
             ])
 
-    print("\nTop 3 operators by CPU self time:")
+    print("\nTop 3 distinct operators by CPU self time:")
 
-    for event in events[:3]:
+    for event in aggregated_events[:3]:
         print(
             f"{event.key}: "
             f"{event.self_cpu_time_total / 1000:.2f} ms self CPU time, "
@@ -204,8 +206,9 @@ def main():
 
     print(f"\nBenchmark measurements saved to: {metrics_path}")
 
-    print("\nCapturing profiler trace...")
-    profile_training_step()
+    for batch_size in BATCH_SIZES:
+        print(f"\nProfiling batch size {batch_size}...")
+        profile_training_step(batch_size)
 
     print("\nExperiment 2 CPU profiling completed.")
 
