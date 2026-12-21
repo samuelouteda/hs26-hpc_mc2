@@ -1,0 +1,9 @@
+batch_size,requested_backend,dtype,sequence_length,head_dim,status,diagnostic
+4,math,float32,256,32,success,
+4,flash_attention,float32,256,32,unsupported,No available kernel. Aborting execution.
+4,memory_efficient,float32,256,32,success,
+4,cudnn,float32,256,32,unsupported,No available kernel. Aborting execution.
+64,math,float32,256,32,success,
+64,flash_attention,float32,256,32,unsupported,No available kernel. Aborting execution.
+64,memory_efficient,float32,256,32,success,
+64,cudnn,float32,256,32,unsupported,No available kernel. Aborting execution.

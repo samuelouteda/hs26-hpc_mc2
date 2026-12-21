@@ -1,0 +1,11 @@
+component,layer_label,func_name,module,module_call_stack,shape,parents,children,func_duration_ms,activation_memory_bytes,forward_flops
+Patch embedding,linear_1_4,linear,patch_embed:1,"('patch_embed:1',)","(16, 256, 128)","('reshape_2_3',)","('add_1_5',)",53.65419387817383,2097152,201850880.0
+Attention,linear_2_7,linear,blocks.0.attn.qkv:1,"('blocks:1', 'blocks.0:1', 'blocks.0.attn:1', 'blocks.0.attn.qkv:1')","(16, 256, 384)","('layernorm_1_6',)","('reshape_3_8',)",0.13375282287597656,6291456,404226048.0
+Attention,transpose_1_13,transpose,blocks.0.attn:1,"('blocks:1', 'blocks.0:1', 'blocks.0.attn:1')","(16, 4, 32, 256)","('getitem_2_11',)","('matmul_1_14',)",0.025510787963867188,2097152,0.0
+Attention,matmul_1_14,__matmul__,blocks.0.attn:1,"('blocks:1', 'blocks.0:1', 'blocks.0.attn:1')","(16, 4, 256, 256)","('getitem_1_10', 'transpose_1_13')","('truediv_1_15',)",0.6213188171386719,16777216,268435456.0
+Attention,softmax_1_16,softmax,blocks.0.attn:1,"('blocks:1', 'blocks.0:1', 'blocks.0.attn:1')","(16, 4, 256, 256)","('truediv_1_15',)","('matmul_2_17',)",16.573190689086914,16777216,20971520.0
+MLP,linear_4_23,linear,blocks.0.mlp.0:1,"('blocks:1', 'blocks.0:1', 'blocks.0.mlp:1', 'blocks.0.mlp.0:1')","(16, 256, 512)","('layernorm_2_22',)","('gelu_1_24',)",0.049114227294921875,8388608,538968064.0
+MLP,gelu_1_24,gelu,blocks.0.mlp.1:1,"('blocks:1', 'blocks.0:1', 'blocks.0.mlp:1', 'blocks.0.mlp.1:1')","(16, 256, 512)","('linear_4_23',)","('linear_5_25',)",5.432844161987305,8388608,29360128.0
+MLP,linear_5_25,linear,blocks.0.mlp.2:1,"('blocks:1', 'blocks.0:1', 'blocks.0.mlp:1', 'blocks.0.mlp.2:1')","(16, 256, 128)","('gelu_1_24',)","('add_3_26',)",0.06008148193359375,2097152,537395200.0
+MLP,linear_8_44,linear,blocks.1.mlp.0:1,"('blocks:1', 'blocks.1:1', 'blocks.1.mlp:1', 'blocks.1.mlp.0:1')","(16, 256, 512)","('layernorm_4_43',)","('gelu_2_45',)",0.04029273986816406,8388608,538968064.0
+Classification,linear_10_50,linear,head:1,"('head:1',)","(16, 365)","('mean_1_49',)","('output_1',)",3.0279159545898438,23360,1500880.0

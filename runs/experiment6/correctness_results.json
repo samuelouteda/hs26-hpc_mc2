@@ -1,0 +1,24 @@
+[
+    {
+        "batch_size": 4,
+        "outputs_match": true,
+        "loss_matches": true,
+        "gradients_match": true,
+        "max_output_difference": 8.940696716308594e-08,
+        "loss_difference": 0.0,
+        "max_gradient_difference": 2.9802322387695312e-08,
+        "rtol": 0.0001,
+        "atol": 1e-05
+    },
+    {
+        "batch_size": 64,
+        "outputs_match": true,
+        "loss_matches": true,
+        "gradients_match": true,
+        "max_output_difference": 1.1920928955078125e-07,
+        "loss_difference": 0.0,
+        "max_gradient_difference": 2.3283064365386963e-08,
+        "rtol": 0.0001,
+        "atol": 1e-05
+    }
+]
