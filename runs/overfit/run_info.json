@@ -1,0 +1,38 @@
+{
+  "args": {
+    "device": "auto",
+    "data_root": "S:\\UAB\\Intercanvis\\Erasmus Suiza\\Materias\\High Performance Computing\\Forked Repo\\hs26-hpc_mc2\\dataset",
+    "synthetic": false,
+    "overfit": 64,
+    "val_only_local": true,
+    "n_train": 512,
+    "n_val": 256,
+    "batch_size": 32,
+    "epochs": 100,
+    "lr": 0.0003,
+    "seed": 17,
+    "workers": 0,
+    "cpu_threads": 0,
+    "log_interval": 10,
+    "eval_interval": 20,
+    "output": "runs/overfit"
+  },
+  "model_cfg": {
+    "img_size": 128,
+    "patch": 8,
+    "dim": 128,
+    "depth": 2,
+    "heads": 4
+  },
+  "params": 501357,
+  "run_type": "overfit",
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "cpu_threads": 4,
+  "matmul_precision": "highest",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "python": "3.12.2",
+  "train_images": 64,
+  "val_images": 64
+}
