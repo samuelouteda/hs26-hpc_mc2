@@ -1,0 +1,5 @@
+batch_size,mode,kernel_count,total_kernel_time_ms,mean_kernel_time_us,median_kernel_time_us,max_kernel_time_us
+4,eager,675,6.712773,9.944848888888888,7.488,36.896
+4,compiled,670,5.217466,7.787262686567164,3.264,35.04
+64,eager,650,56.8396,87.44553846153846,52.064,293.601
+64,compiled,650,42.444695,65.29953076923077,28.544,294.85

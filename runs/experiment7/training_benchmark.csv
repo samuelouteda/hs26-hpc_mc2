@@ -1,0 +1,9 @@
+task,batch_size,mode,requested_backend,observed_backend,mean_step_time_ms,std_step_time_ms,peak_allocated_mib,peak_reserved_mib,mean_throughput_images_per_second
+full_training_step,4,manual_eager,manual_eager,pending_trace_verification,4.823798589253177,0.32242405516501516,42.83203125,60.0,829.2220178743578
+full_training_step,4,sdpa_auto,sdpa_auto,pending_trace_verification,2.5981793775119715,0.01342078037786196,34.365234375,56.0,1539.5395847650898
+full_training_step,4,sdpa_math,sdpa_math,pending_trace_verification,3.4468691433883376,0.004904680820548272,42.83203125,58.0,1160.4734132923666
+full_training_step,4,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,2.6410751885527537,0.04039699444885771,34.365234375,56.0,1514.5346930436708
+full_training_step,64,manual_eager,manual_eager,pending_trace_verification,11.654985733588951,0.018232766724700467,526.95068359375,690.0,5491.212212774824
+full_training_step,64,sdpa_auto,sdpa_auto,pending_trace_verification,9.560504766543293,0.021130869977920963,343.26220703125,434.0,6694.207216335076
+full_training_step,64,sdpa_math,sdpa_math,pending_trace_verification,11.839787089007183,0.009795930487175197,526.95068359375,702.0,5405.50260903101
+full_training_step,64,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,9.596856766923642,0.0006046009435786649,343.26220703125,434.0,6668.850182341084

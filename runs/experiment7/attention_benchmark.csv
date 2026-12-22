@@ -1,0 +1,17 @@
+task,batch_size,mode,requested_backend,observed_backend,mean_step_time_ms,std_step_time_ms,peak_allocated_mib,peak_reserved_mib
+forward,4,manual_eager,manual_eager,pending_trace_verification,0.2058079783132093,0.0011023223826316757,19.376953125,24.0
+forward_backward,4,manual_eager,manual_eager,pending_trace_verification,0.9002699102792475,0.002474886256659474,20.376953125,26.0
+forward,4,sdpa_auto,sdpa_auto,pending_trace_verification,0.09090354368608031,0.0011257363754566328,4.251953125,24.0
+forward_backward,4,sdpa_auto,sdpa_auto,pending_trace_verification,0.5849383887834847,0.0017715092714914176,12.45703125,26.0
+forward,4,sdpa_math,sdpa_math,pending_trace_verification,0.26211578903409344,0.0009342935072387612,16.376953125,24.0
+forward_backward,4,sdpa_math,sdpa_math,pending_trace_verification,1.0061738113614007,0.054489861043065364,19.94091796875,26.0
+forward,4,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,0.11413732233146826,0.00338231407181685,4.251953125,24.0
+forward_backward,4,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,0.6136477446287042,0.01850747695516234,12.45703125,26.0
+forward,64,manual_eager,manual_eager,pending_trace_verification,1.1851844778801832,0.007383526637114753,184.376953125,194.0
+forward_backward,64,manual_eager,manual_eager,pending_trace_verification,3.8752130885970675,0.008163010057777417,296.31591796875,342.0
+forward,64,sdpa_auto,sdpa_auto,pending_trace_verification,0.7027255778666586,0.007269499029295028,49.251953125,66.0
+forward_backward,64,sdpa_auto,sdpa_auto,pending_trace_verification,2.848790322119991,0.0015559687166432983,96.83251953125,196.0
+forward,64,sdpa_math,sdpa_math,pending_trace_verification,1.4066742998289152,0.003632299849019694,184.31494140625,214.0
+forward_backward,64,sdpa_math,sdpa_math,pending_trace_verification,3.96945526655246,0.000676549315770343,296.31591796875,358.0
+forward,64,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,0.7069845548054824,0.007518724534702521,49.251953125,66.0
+forward_backward,64,sdpa_memory_efficient,sdpa_memory_efficient,pending_trace_verification,2.8571754111908376,0.0019432284431942651,96.83251953125,196.0
